@@ -1,6 +1,6 @@
 # Change Log
 
-## [Unreleased]
+## [0.17.0] - 2026/11/30
 
 Requires otterdog 1.9.0 or later.
 
@@ -20,7 +20,7 @@ Requires otterdog 1.9.0 or later.
 - Added configuration for environment secrets and variables (`secrets` and `variables` of `newEnvironment`), with the template functions `newEnvSecret` and `newEnvVariable` ([eclipse-csi/otterdog#689](https://github.com/eclipse-csi/otterdog/pull/689)). The environment secrets and variables that the configuration of an organization does not declare are removed when it is applied.
 - Added a specific message to the post hook when adding repositories to the `adoptium` organization, asking to ping an admin to assign the teams and permissions of the new repositories.
 
-## [0.16.0] - 2026/11/04
+## [0.16.0] - 2026/11/10
 
 Requires otterdog 1.8.0 or later.
 
