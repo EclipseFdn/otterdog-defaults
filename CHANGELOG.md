@@ -1,5 +1,72 @@
 # Change Log
 
+## [Unreleased]
+
+Requires otterdog 1.9.0 or later.
+
+### Added
+
+- Added workflow setting `sha_pinning_required` for organizations and repositories, which requires actions to be pinned to a full-length commit SHA ([eclipse-csi/otterdog#946](https://github.com/eclipse-csi/otterdog/pull/946)). The setting of a repository is ignored when its organization requires it.
+- Added configuration for actions policies of organizations and repositories (`actions_policies`), which restrict the actors and the events that can run workflows, with the template functions `newOrgActionsPolicy` and `newRepoActionsPolicy` ([eclipse-csi/otterdog#947](https://github.com/eclipse-csi/otterdog/pull/947)). The policies that a configuration does not declare are only deleted with `--delete-resources`.
+
+### Changed
+
+- **Breaking**: `sha_pinning_required` defaults to `false`. An organization or a repository that requires SHA pinning in the GitHub web UI needs `sha_pinning_required: true` in its configuration, otherwise `apply` disables it.
+
+## [0.16.1] - 2026/11/10
+
+### Added
+
+- Added configuration for environment secrets and variables (`secrets` and `variables` of `newEnvironment`), with the template functions `newEnvSecret` and `newEnvVariable` ([eclipse-csi/otterdog#689](https://github.com/eclipse-csi/otterdog/pull/689)). The environment secrets and variables that the configuration of an organization does not declare are removed when it is applied.
+- Added a specific message to the post hook when adding repositories to the `adoptium` organization, asking to ping an admin to assign the teams and permissions of the new repositories.
+
+## [0.16.0] - 2026/11/04
+
+Requires otterdog 1.8.0 or later.
+
+### Added
+
+- Added configuration for organization code security configurations (`code_security_configurations`), with the template function `newOrgCodeSecurityConfiguration`, and repository setting `code_security_configuration` to attach one to a repository ([eclipse-csi/otterdog#640](https://github.com/eclipse-csi/otterdog/pull/640)). The default configuration enables the security features that repositories enable by default and leaves the others to the repositories, as an enforced configuration prevents them from enabling the features it disables. `code_security_configuration: null` keeps the configuration currently attached to a repository.
+- Added configuration for the new ruleset rules ([eclipse-csi/otterdog#900](https://github.com/eclipse-csi/otterdog/pull/900)): Copilot code review, commit metadata and ref name patterns, push rules, required code scanning, code quality, code coverage, license compliance scanning and required workflows, with the template functions `newCopilotCodeReview`, `newPattern`, `newCodeScanning`, `newCodeQuality`, `newCodeCoverage` and `newWorkflows`. They are all disabled by default.
+
+## [0.15.0] - 2026/10/27
+
+Requires otterdog 1.7.0 or later.
+
+### Added
+
+- Added configuration for immutable releases ([eclipse-csi/otterdog#665](https://github.com/eclipse-csi/otterdog/pull/665)): repository setting `immutable_releases_enabled`, disabled by default, and organization settings `immutable_releases_enforced_repositories` and `immutable_releases_selected_repositories`, which enforce them on no repository by default.
+
+## [0.14.3] - 2026/10/13
+
+### Fixed
+
+- Added missing repository setting `team_permissions`, empty by default.
+
+## [0.14.2] - 2026/09/18
+
+### Fixed
+
+- Reverted organization setting `deploy_keys_enabled_for_repositories` to `false`.
+
+## [0.14.1] - 2026/09/08
+
+### Changed
+
+- Changed custom property setting `values_editable_by` to `org_actors`, following the migration to otterdog 1.5.0.
+- Changed organization setting `deploy_keys_enabled_for_repositories` to `true`.
+
+## [0.14.0] - 2026/09/07
+
+Requires otterdog 1.5.0 or later.
+
+### Added
+
+- Added organization setting `deploy_keys_enabled_for_repositories`, `false` by default ([eclipse-csi/otterdog#643](https://github.com/eclipse-csi/otterdog/pull/643)).
+- Added workflow setting `max_cache_size_gb` for organizations and repositories, `10` by default ([eclipse-csi/otterdog#739](https://github.com/eclipse-csi/otterdog/pull/739)).
+- Added custom property setting `values_editable_by`.
+- Added optional parameter `org` to `newRepo`: when given, the repository workflow setting `actions_can_approve_pull_request_reviews` defaults to the value of the organization.
+
 ## [0.13.1] - 2025/01/09
 
 ### Added
