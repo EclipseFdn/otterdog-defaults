@@ -1,5 +1,11 @@
 # Change Log
 
+## [Unreleased]
+
+### Added
+
+- Added workflow setting `fork_pr_approval_policy` for repositories, which defines when a maintainer has to approve the workflows of pull requests from forks ([eclipse-csi/otterdog#576](https://github.com/eclipse-csi/otterdog/pull/576)). 
+
 ## [0.17.0] - 2026/11/30
 
 Requires otterdog 1.9.0 or later.

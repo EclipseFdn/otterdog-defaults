@@ -93,6 +93,10 @@ local newRepo(name, org=null) = {
     # allow actions to approve and merge pull requests
     actions_can_approve_pull_request_reviews: if org == null then true else org.settings.workflows.actions_can_approve_pull_request_reviews,
 
+    # require maintainer approval for workflows of pull requests from forks, ignored for private repositories
+    # one of "first_time_contributors_new_to_github", "first_time_contributors" or "all_external_contributors"
+    fork_pr_approval_policy: "all_external_contributors",
+
     max_cache_size_gb: 10,
   },
 
